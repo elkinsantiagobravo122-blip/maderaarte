@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arte en Madera - Inicio</title>
+    
+    <!-- Tailwind CSS y Fuentes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- ENLACE AL ARCHIVO CSS PERSONALIZADO -->
+    <link href="css.css" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar/Header Fijo -->
+    <nav class="bg-stone-900 shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0" >
+                    <span class="text-2xl font-bold text-amber-500 cursor-pointer" data-page-target="home-page">
+                        Arte en Madera
+                    </span>
+                </div>
+                <!-- Botones de Navegación Dinámicos -->
+                <div class="flex space-x-4 items-center">
+                    <span id="user-role-display" class="text-sm font-semibold text-stone-400 hidden"></span>
+
+                    <!-- Carrito de Compras -->
+                    <button class="relative text-stone-300 hover:text-amber-500 transition duration-150 p-2 rounded-lg" aria-label="Ver carrito de compras">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                        <span id="cart-counter" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">
+                            0
+                        </span>
+                    </button>
+
+                    <button data-page-target="catalog-page" class="text-stone-300 hover:text-amber-500 transition duration-150 p-2 rounded-lg">Catálogo</button>
+
+                    <button id="nav-login-btn" data-page-target="login-page" class="text-stone-300 hover:text-amber-500 transition duration-150 p-2 rounded-lg">Iniciar Sesión</button>
+                    <button id="nav-register-btn" data-page-target="register-page" class="btn-primary text-white font-semibold py-2 px-4 rounded-xl">
+                        Registrarse
+                    </button>
+
+                    <!-- Botón de Salir (Simulado) -->
+                    <button id="nav-logout-btn" class="bg-red-700 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-xl hidden">
+                        Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal de la Aplicación -->
+    <div id="app" class="flex-grow flex justify-center items-start pt-10 px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. Página de Inicio (Home Page) -->
+        <div id="home-page" class="w-full max-w-7xl" role="main">
+            <!-- HEADER / HERO SECTION -->
+            <header class="relative wood-bg p-8 sm:p-16 rounded-3xl shadow-2xl text-center flex flex-col items-center mb-12 overflow-hidden">
+                <!-- Capa oscura para mejorar la legibilidad del texto -->
+                <div class="absolute inset-0 bg-black opacity-50"></div>
+                
+                <!-- Contenido del Header (ahora con z-index para estar por encima de la capa) -->
+                <div class="relative z-10 flex flex-col items-center">
+                    <h1 class="text-5xl sm:text-7xl font-extrabold text-white mb-4 leading-tight">
+                        Arte en Madera
+                    </h1>
+                    <p class="text-lg sm:text-2xl text-amber-200 mb-8 max-w-3xl">
+                        Donde la tradición se encuentra con el diseño moderno. Explora piezas únicas talladas con pasión.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button data-page-target="catalog-page" class="btn-primary text-white font-bold py-3 px-8 rounded-xl hover:ring-4 ring-amber-500/50 text-lg">
+                            Ver Catálogo Ahora
+                        </button>
+                        <button data-page-target="register-page" class="bg-transparent border-2 border-amber-500 text-amber-500 font-bold py-3 px-8 rounded-xl text-lg hover:bg-amber-500 hover:text-white transition duration-200">
+                            Únete a la Comunidad
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- ESLOGAN DE REALEZA -->
+            <h2 class="text-center text-4xl sm:text-5xl font-extrabold text-amber-500 my-10 tracking-wider">
+                Pasa de ser un Plebeyo a un <span class="text-yellow-400">Rey</span> con nuestros productos.
+            </h2>
+
+            <!-- CARRUSEL DE IMÁGENES CON TRANSICIÓN -->
+            <section id="image-carousel-section" class="mb-12 rounded-2xl overflow-hidden shadow-2xl">
+                <div id="image-carousel" class="relative w-full h-80 sm:h-96 bg-stone-900 border-4 border-amber-600">
+                    <!-- Imágenes puestas directamente en el HTML para asegurar que carguen -->
+                    <div class="carousel-slide active flex items-center justify-center p-4 gap-8">
+                        <div class="w-1/2 h-full">
+                            <img src="img/carrusel-1.png.png" alt="De Cuy Mendigo" class="carousel-image">
+                        </div>
+                        <h3 class="carousel-caption w-1/2">De Cuy Mendigo</h3>
+                    </div>
+                    <div class="carousel-slide flex items-center justify-center p-4 gap-8">
+                        <div class="w-1/2 h-full">
+                            <img src="img/carrusel-2.png.png" alt="A Emperador del Sacro Imperio Cuyo" class="carousel-image">
+                        </div>
+                        <h3 class="carousel-caption w-1/2">A Emperador del Sacro Imperio Cuyo</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DE SOSTENIBILIDAD (TEXTO SOBRE IMAGEN) -->
+            <section id="sostenibilidad" class="mb-12">
+                <div class="max-w-4xl mx-auto relative rounded-2xl overflow-hidden shadow-lg">
+                    <!-- Imagen de fondo -->
+                    <img src="img/cuyessembrando.png" alt="Cuyes sembrando un árbol" class="w-full h-auto">
+                    <!-- Capa de texto superpuesta -->
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-center p-4">
+                        <h3 class="text-3xl font-bold text-amber-400 mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Nuestro Pacto con la Naturaleza</h3>
+                        <p class="text-2xl text-white italic" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">"Por cada árbol que talamos, sembramos 10."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN NOSOTROS -->
+            <section id="nosotros" class="pt-0">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1">
+                        <h2 class="text-4xl font-bold text-amber-500 mb-4">Nuestra Historia</h2>
+                        <p class="text-stone-200 mb-4 text-lg">
+                            En <strong>Arte en Madera</strong>, honramos la <strong>tradición artesanal</strong> de las familias que han trabajado este noble material por generaciones. Cada pieza no solo es un objeto; es una <strong>narrativa</strong>, un <strong>fragmento de historia</strong> tallado con pasión.
+                        </p>
+                        <p class="text-stone-300">
+                            Desde el bosque hasta tu hogar, garantizamos procesos sostenibles y éticos. Nos dedicamos a crear <strong>muebles y decoración</strong> que perduren, mezclando técnicas ancestrales con diseños contemporáneos.
+                        </p>
+                    </div>
+                    <!-- Imagen de la página de inicio -->
+                    <div class="order-1 md:order-2">
+                        <img 
+                            src="img/historia.png.png" 
+                            alt="Maestro artesano trabajando en el taller"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/5b4a39/d6d3d1?text=Taller+Artesanal'"
+                            class="w-full h-auto rounded-xl shadow-2xl object-cover">
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DESTACADOS / VALORACIONES -->
+            <section id="destacados" class="py-12 bg-stone-800 rounded-2xl my-12 p-8">
+                <h2 class="text-4xl font-bold text-center text-white mb-10">Piezas Destacadas y Testimonios</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Pieza 1 -->
+                    <div class="form-card p-6 rounded-xl shadow-lg border-amber-500/30">
+                        <p class="text-sm text-amber-300 mb-2">⭐ ⭐ ⭐ ⭐ ⭐</p>
+                        <h3 class="text-xl font-semibold text-amber-500 mb-2">Mesa Rústica</h3>
+                        <p class="text-stone-300 italic">"Una obra de arte funcional. La calidad superó mis expectativas. Es el centro de atención de mi sala."</p>
+                        <p class="text-xs text-stone-400 mt-3">- Ana M., Cliente Fiel</p>
+                    </div>
+                    <!-- Pieza 2 -->
+                    <div class="form-card p-6 rounded-xl shadow-lg border-amber-500/30">
+                        <p class="text-sm text-amber-300 mb-2">⭐ ⭐ ⭐ ⭐ ⭐</p>
+                        <h3 class="text-xl font-semibold text-amber-500 mb-2">Escultura Única</h3>
+                        <p class="text-stone-300 italic">"El detalle del tallado es increíble. Un toque de naturaleza y elegancia en mi oficina."</p>
+                        <p class="text-xs text-stone-400 mt-3">- Javier P., Comprador Nuevo</p>
+                    </div>
+                     <!-- CTA Contacto Rápido -->
+                    <div class="wood-bg p-6 rounded-xl shadow-lg flex flex-col justify-center text-center">
+                        <h3 class="text-2xl font-bold text-white mb-3">¿Tienes una idea?</h3>
+                        <p class="text-amber-200 mb-4">Creamos tus proyectos personalizados desde cero.</p>
+                         <button data-page-target="contact-page" class="bg-white text-stone-900 font-bold py-3 px-6 rounded-xl hover:bg-stone-200">
+                            Contáctanos
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- 2. Página de Catálogo (Catalog Page) -->
+        <div id="catalog-page" class="w-full max-w-7xl hidden">
+            <h2 class="text-4xl font-bold text-white mb-8">Nuestro Catálogo Exclusivo</h2>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Los productos se cargarán aquí por JavaScript -->
+            </div>
+        </div>
+        
+        <!-- 3. Página de Registro (Register Page) -->
+        <div id="register-page" class="w-full max-w-md hidden" role="form" aria-labelledby="register-heading">
+            <div class="form-card p-8 rounded-3xl shadow-2xl">
+                <h2 id="register-heading" class="text-3xl font-bold text-white mb-6 text-center">Crear Cuenta</h2>
+                <div class="mb-6">
+                    <label class="block text-stone-300 text-sm font-bold mb-2">Tipo de Cuenta</label>
+                    <div class="flex space-x-4">
+                        <label class="inline-flex items-center text-white cursor-pointer">
+                            <input type="radio" name="user_role" value="client" checked class="form-radio text-amber-600 border-amber-500 focus:ring-amber-500 h-4 w-4">
+                            <span class="ml-2">Cliente</span>
+                        </label>
+                        <label class="inline-flex items-center text-white cursor-pointer">
+                            <input type="radio" name="user_role" value="vendor" class="form-radio text-amber-600 border-amber-500 focus:ring-amber-500 h-4 w-4">
+                            <span class="ml-2">Vendedor</span>
+                        </label>
+                    </div>
+                </div>
+                <form id="register-form">
+                    <div class="mb-4">
+                        <label for="reg-email" class="block text-stone-300 text-sm font-bold mb-2">Correo Electrónico</label>
+                        <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500/50 bg-stone-200">
+                    </div>
+                    <div class="mb-6">
+                        <label for="reg-password" class="block text-stone-300 text-sm font-bold mb-2">Contraseña</label>
+                        <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500/50 bg-stone-200">
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <button type="submit" class="btn-primary text-white font-bold py-3 px-6 rounded-xl w-full">
+                            Registrarme
+                        </button>
+                        <p class="mt-4 text-sm text-stone-400">
+                            ¿Ya tienes cuenta?
+                            <a href="#" data-page-target="login-page" class="text-amber-500 hover:text-amber-400 font-semibold transition duration-150">
+                                Inicia Sesión
+                            </a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 4. Página de Inicio de Sesión (Login Page) -->
+        <div id="login-page" class="w-full max-w-md hidden" role="form" aria-labelledby="login-heading">
+            <div class="form-card p-8 rounded-3xl shadow-2xl">
+                <h2 id="login-heading" class="text-3xl font-bold text-white mb-6 text-center">Acceder</h2>
+                <div class="mb-6">
+                    <label class="block text-stone-300 text-sm font-bold mb-2">Ingresar como:</label>
+                    <select id="login-role" class="shadow border-none rounded-lg w-full py-3 px-4 text-stone-800 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500/50 bg-stone-200">
+                        <option value="client">Cliente</option>
+                        <option value="vendor">Vendedor</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label for="login-email" class="block text-stone-300 text-sm font-bold mb-2">Correo Electrónico</label>
+                        <input type="email" id="login-email" placeholder="correo@ejemplo.com" required class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500/50 bg-stone-200">
+                    </div>
+                    <div class="mb-6">
+                        <label for="login-password" class="block text-stone-300 text-sm font-bold mb-2">Contraseña</label>
+                        <input type="password" id="login-password" placeholder="Tu Contraseña" required class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500/50 bg-stone-200">
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <button type="submit" class="btn-primary text-white font-bold py-3 px-6 rounded-xl w-full">
+                            Iniciar Sesión
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 5. Página de Dashboard (Dashboard Page) -->
+        <div id="dashboard-page" class="w-full max-w-7xl hidden">
+            <h2 id="dashboard-title" class="text-4xl font-bold text-white mb-8">Panel de Usuario</h2>
+            <div id="dashboard-content" class="p-2">
+                <!-- Contenido dinámico según el rol -->
+            </div>
+        </div>
+
+        <!-- 6. Página de Contacto (Contact Page) -->
+        <div id="contact-page" class="w-full max-w-3xl hidden">
+            <div class="form-card p-8 rounded-3xl shadow-2xl">
+                <h2 class="text-3xl font-bold text-white mb-6 text-center">Contáctanos</h2>
+                <p class="text-stone-300 mb-6 text-center">Envíanos un mensaje y te responderemos a la brevedad posible.</p>
+                <form id="contact-form">
+                    <div class="mb-4">
+                        <label for="contact-name" class="block text-stone-300 text-sm font-bold mb-2">Nombre</label>
+                        <input type="text" id="contact-name" required class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 bg-stone-200">
+                    </div>
+                    <div class="mb-4">
+                        <label for="contact-email" class="block text-stone-300 text-sm font-bold mb-2">Correo Electrónico</label>
+                        <input type="email" id="contact-email" required class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 bg-stone-200">
+                    </div>
+                    <div class="mb-6">
+                        <label for="contact-message" class="block text-stone-300 text-sm font-bold mb-2">Mensaje</label>
+                        <textarea id="contact-message" rows="4" required class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 bg-stone-200"></textarea>
+                    </div>
+                    <div class="flex justify-center">
+                        <button type="submit" class="btn-primary text-white font-bold py-3 px-8 rounded-xl">
+                            Enviar Mensaje
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL DE ESTADO (VENTANA EMERGENTE DINÁMICA) -->
+        <div id="status-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+            <div id="modal-inner" class="modal-card p-8 rounded-2xl shadow-2xl max-w-md w-full border border-amber-500 transform scale-90 transition-transform duration-300 text-center">
+                <div id="status-image-container" class="relative w-32 h-32 mx-auto mb-4">
+                    <!-- Imagen dinámica cargada por JS -->
+                </div>
+                <h3 id="modal-title" class="text-2xl font-bold text-amber-500 mb-3">Mensaje</h3>
+                <p id="modal-content" class="text-stone-300 mb-6">Contenido del mensaje.</p>
+                <button id="modal-close-btn" class="btn-primary text-white font-semibold py-2 px-6 rounded-xl">
+                    Aceptar
+                </button>
+            </div>
+        </div>
+
+        <!-- 7. Página del Carrito (Cart Page) -->
+        <div id="cart-page" class="w-full max-w-4xl hidden">
+             <h2 class="text-4xl font-bold text-white mb-8">Mi Carrito de Compras</h2>
+             <div id="cart-items-container">
+                 <!-- Los items del carrito se cargarán aquí -->
+             </div>
+             <div id="cart-summary" class="mt-8 text-right hidden">
+                 <p class="text-2xl text-white font-bold">Total: <span id="cart-total-price" class="text-amber-500"></span></p>
+                 <button id="checkout-btn" class="btn-primary text-white font-bold py-3 px-8 rounded-xl mt-4">
+                     Proceder al Pago
+                 </button>
+             </div>
+        </div>
+
+        <!-- 8. Página de Pago (Checkout Page) -->
+        <div id="checkout-page" class="w-full max-w-2xl hidden">
+            <div class="form-card p-8 rounded-3xl shadow-2xl">
+                <h2 class="text-3xl font-bold text-white mb-6 text-center">Finalizar Compra</h2>
+                <form id="checkout-form">
+                    <div class="mb-4">
+                        <label for="checkout-address" class="block text-stone-300 text-sm font-bold mb-2">Dirección de Envío</label>
+                        <input type="text" id="checkout-address" required placeholder="Calle 123, Ciudad" class="shadow appearance-none border-none rounded-lg w-full py-3 px-4 text-stone-800 bg-stone-200">
+                    </div>
+                    <button type="submit" class="btn-primary text-white font-bold py-3 px-6 rounded-xl w-full mt-4">
+                        Confirmar Pedido
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-stone-900 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-stone-500">
+            <p>&copy; <span id="copyright-year">2025</span> Arte en Madera. Todos los derechos reservados.</p>
+            <p class="mt-2 text-sm">
+                <a href="#" id="privacy-policy-link" class="hover:text-amber-500">Políticas de Privacidad</a> | 
+                <a href="#" data-page-target="contact-page" class="hover:text-amber-500">Contacto</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ENLACE AL ARCHIVO JAVASCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
